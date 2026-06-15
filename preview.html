@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сверка маршрутов ТКО — демо</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --text:#172033; --muted:#667085; --blue:#2563eb; --green:#16a34a; --red:#dc2626; --orange:#ea580c; --line:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, Arial, sans-serif; color:var(--text); background:var(--bg); }
+    header { padding:28px 40px; background:#0f172a; color:white; }
+    header p { margin:8px 0 0; color:#cbd5e1; }
+    main { padding:28px 40px 48px; }
+    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:22px; }
+    .tab { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; font-weight:700; box-shadow:0 6px 18px rgba(15,23,42,.05); }
+    .tab.active { border-color:var(--blue); color:var(--blue); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 10px 26px rgba(15,23,42,.06); }
+    h1,h2,h3 { margin:0; }
+    h2 { font-size:22px; margin-bottom:8px; }
+    .muted { color:var(--muted); margin:0 0 18px; }
+    .upload { border:2px dashed #bfdbfe; border-radius:16px; padding:22px; background:#eff6ff; color:#1e40af; font-weight:700; text-align:center; }
+    label { display:block; color:var(--muted); font-size:14px; margin:14px 0 6px; }
+    select { width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; background:white; color:var(--text); }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0; }
+    .metric { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+    .metric span { color:var(--muted); font-size:14px; }
+    .metric strong { display:block; font-size:30px; margin-top:8px; }
+    table { width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px; background:white; }
+    th,td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; }
+    th { background:#f8fafc; color:#475569; font-size:14px; }
+    .status-ok { color:var(--green); font-weight:700; }
+    .status-bad { color:var(--red); font-weight:700; }
+    .status-extra { color:var(--orange); font-weight:700; }
+    .button { display:inline-block; margin-top:18px; padding:13px 18px; background:var(--blue); color:white; border-radius:12px; text-decoration:none; font-weight:800; }
+    @media (max-width:900px){ .grid,.tabs,.metrics{ grid-template-columns:1fr; } main,header{ padding-left:18px; padding-right:18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Автоматическая сверка маршрутов ТКО</h1>
+    <p>Корпоративный дашборд: План vs Факт по выгрузке «Телематик»</p>
+  </header>
+  <main>
+    <section class="tabs">
+      <div class="tab">1. Загрузка файлов</div>
+      <div class="tab">2. Настройка колонок</div>
+      <div class="tab active">3. Результаты</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Загрузка данных</h2>
+        <p class="muted">Поддерживаются CSV и XLSX.</p>
+        <div class="grid">
+          <div class="upload">План загружен: plan.xlsx</div>
+          <div class="upload">Факт загружен: telematik.xlsx</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Настройка колонок</h2>
+        <p class="muted">Заголовки считаны автоматически.</p>
+        <div class="grid">
+          <div>
+            <h3>План</h3>
+            <label>Гос. номер в плане</label><select><option>Госномер</option></select>
+            <label>Адрес в плане</label><select><option>Адрес КП</option></select>
+          </div>
+          <div>
+            <h3>Факт</h3>
+            <label>Гос. номер в факте</label><select><option>ТС</option></select>
+            <label>Адрес в факте</label><select><option>Адрес выгрузки</option></select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>Результаты сверки</h2>
+      <label>Фильтр по госномеру</label><select style="max-width:320px;"><option>Все госномера</option><option>А123ВС</option><option>В456КМ</option></select>
+      <div class="metrics">
+        <div class="metric"><span>Всего адресов в плане</span><strong>128</strong></div>
+        <div class="metric"><span>Посещено по плану</span><strong>116</strong></div>
+        <div class="metric"><span>Не посещено</span><strong>12</strong></div>
+        <div class="metric"><span>Посещено ВНЕ плана</span><strong>7</strong></div>
+      </div>
+      <h3>Детализация плана</h3>
+      <table>
+        <thead><tr><th>Гос. номер</th><th>Адрес</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td>А123ВС</td><td>ул. Ленина, 10</td><td class="status-ok">Посещен</td></tr>
+          <tr><td>А123ВС</td><td>ул. Мира, 5</td><td class="status-bad">Не посещен</td></tr>
+          <tr><td>В456КМ</td><td>пр-т Победы, 22</td><td class="status-ok">Посещен</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:22px;">Внеплановые посещения</h3>
+      <table>
+        <thead><tr><th>Гос. номер</th><th>Адрес</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td>С789ОР</td><td>ул. Садовая, 3</td><td class="status-extra">Вне плана</td></tr>
+          <tr><td>А123ВС</td><td>ул. Полевая, 17</td><td class="status-extra">Вне плана</td></tr>
+        </tbody>
+      </table>
+      <a class="button" href="#">Скачать итоговый отчет</a>
+    </section>
+  </main>
+</body>
+</html>
